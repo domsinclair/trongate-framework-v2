@@ -1,3 +1,29 @@
+# SQLite support added
+
+Support for sqlite has been added to this forked version of the framework. It is not currently in the main repo.
+
+Basic testing is being carried out on an ongoing basis  to ensure that the framework works as expected. It should not at this stage be considered to be production ready.
+
+Please report any specific Sqlite issue here https://github.com/domsinclair/trongate-framework-v2/issues
+
+Sql syntax between is close but not always identical so it is up to you to ensure that you are writing valid sqlite syntax.
+
+ 
+As this continues to support MySql as well you should provide valid Sql statements for both database engines where appropriate.
+
+You can use ```DB_TYPE```  constant to facilitate this. Look in the Database.php config file.
+
+```php
+if (DB_TYPE =='sqlite'){
+    $sql = <sqlite compliant statement here>
+    }   
+else{
+    $sql = <mysql compliant statement here>
+    }
+```    
+
+
+
 <div align="center">
   <h1>Trongate PHP Framework</h1>
   <img src="https://trongate.io/trongate_logo/trongate_logo_dark_blue_bg.png" alt="logo" width="600" height="auto" />

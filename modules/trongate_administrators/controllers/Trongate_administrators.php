@@ -266,7 +266,7 @@ class Trongate_administrators extends Trongate {
                 //automatically give token to user when in dev mode
 
                 //generate trongatetoken for 1st trongate_administrator record on tbl
-                $sql = 'select * from trongate_administrators order by id limit 0,1';
+                $sql = 'select * from trongate_administrators order by id limit 1';
                 $rows = $this->model->query($sql, 'object');
 
                 if ($rows === false) {
@@ -397,7 +397,7 @@ class Trongate_administrators extends Trongate {
                 INNER JOIN trongate_tokens
                        ON trongate_tokens.user_id = trongate_users.id 
                 WHERE trongate_tokens.token = :token 
-                ORDER BY trongate_tokens.id DESC LIMIT 0,1';
+                ORDER BY trongate_tokens.id DESC LIMIT 1';
         $result = $this->model->query_bind($sql, $params, 'object');
         if (gettype($result) === 'array') {
             $id = $result[0]->id;

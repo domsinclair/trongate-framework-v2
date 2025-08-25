@@ -41,8 +41,19 @@ class Model {
 
         try {
             if ($driver === 'sqlite') {
-                $dsn = 'sqlite:' . DATABASE; // DATABASE should point to the .sqlite/.db file
+                // Fail fast instead of stalling
+                $options[PDO::ATTR_TIMEOUT] = 3; // seconds
+
+                $dsn = 'sqlite:' . DATABASE; // DATABASE must resolve to the .db file
                 $this->dbh = new PDO($dsn, null, null, $options);
+
+                // Improve concurrency for Windows file systems
+                try {
+                    $this->dbh->exec('PRAGMA journal_mode=WAL;');
+                    $this->dbh->exec('PRAGMA busy_timeout=3000;'); // milliseconds
+                } catch (Throwable $e) {
+                    // optional: error_log('SQLite PRAGMA setup failed: ' . $e->getMessage());
+                }
             } else {
                 $this->port = (defined('PORT') ? PORT : '3306');
                 $dsn = 'mysql:host=' . HOST . ';port=' . $this->port . ';dbname=' . DATABASE . ';charset=' . $this->charset;
